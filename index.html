@@ -31,6 +31,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 .hero .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .hero h1{font-size:20px}.hero .lab{color:var(--pale);font-size:14px;margin-top:10px}
 .big{font-size:clamp(38px,12vw,52px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+.hero .sp{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;border-top:1px solid #ffffff33;padding-top:14px}
 .pair .num{font-size:21px}.pair span,.hero small{display:block;color:var(--pale);font-size:13px}
 .ib{width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
@@ -240,7 +241,7 @@ home(){const t=today(),m=pk(t),ou=S.tx.filter(x=>pk(x.d)===m&&x.t==='out'),i=sum
   const ms=[5,4,3,2,1,0].map(k=>{const y=ak(m,-k),a=S.tx.filter(x=>pk(x.d)===y);return[y,sum(a.filter(x=>x.t==='in'),z),sum(a.filter(x=>x.t==='out'),z)]}),mm=Math.max(1,...ms.flatMap(x=>[x[1],x[2]]));
   const pe_=pe(m),pls=plans(pe_).filter(x=>x.t==='out'&&x.d&&x.d<=pe_),rem=sum(pls,pz),dd=pls.filter(x=>x.d<=t);
   const bk=S.tx.length>20&&!DEMO&&(!S.bk||(D8(t)-D8(S.bk))/864e5>30),pm=ak(m,-1),rec=nd(ps(m),t)<=7&&S.seen!==pm&&S.tx.some(x=>pk(x.d)===pm);
-  return`<header class="hero">${head('Мои деньги')}<div class="lab">Сейчас есть</div><div class="num big">${f(bal())}</div>${po>=.01?`<small>и ещё ${f(po)} отложено на цели</small>`:''}
+  return`<header class="hero">${head('Мои деньги')}<div class="lab">Общий баланс</div><div class="num big">${f(bal()+po)}</div>${Math.abs(po)>=.01?`<small class="sp"><span>Сейчас есть ${f(bal())}</span><span>на целях ${f(po)}</span></small>`:''}
   ${S.acc.length>1?`<div class="ac">${S.acc.map(a=>`<button data-a="acc1" data-v="${esc(a.id)}"><span>${esc(a.n)}</span><b>${fm(abal(a.id),a.id)}</b></button>`).join('')}</div>`:''}
   <div class="pair"><div><span>Свободно до ${df(pe(m))}</span><div class="num">${f(fr.v)}</div></div><div><span>${fr.v>=0?'Можно в день':'Не хватает'}</span><div class="num">${fr.v>=0?f(Math.floor(fr.day)):f(-fr.v)}</div></div></div></header>
   ${quick()}
